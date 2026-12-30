@@ -1,0 +1,49 @@
+% SPDX-FileCopyrightText: Copyright (c) 2021-2026 Yegor Bugayenko
+% SPDX-License-Identifier: MIT
+
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage[dtx,nocrop]{docshots}
+\fvset{gobble=2}
+\newcount\docshotlines
+\let\OriginalFancyVerbFormatLine\FancyVerbFormatLine
+\renewcommand\FancyVerbFormatLine[1]{%
+  \ifnum\docshotlines=0
+    \xdef\firstdocshotline{\detokenize{#1}}%
+  \fi
+  \global\advance\docshotlines by 1
+  \OriginalFancyVerbFormatLine{#1}%
+}
+\begin{document}
+
+\START
+\OMIT
+\begin{docshot}
+% \documentclass{article}
+% \begin{document}
+%   Hello.
+% \end{document}
+\end{docshot}
+\TIMO
+\TYPE{Default: \firstdocshotline}
+
+\OMIT
+\global\docshotlines=0
+\begin{docshot}[options={gobble=2}]
+% \documentclass{article}
+% \begin{document}
+%   Hello.
+% \end{document}
+\end{docshot}
+\TIMO
+\TYPE{Explicit: \firstdocshotline}
+
+\OMIT
+\global\docshotlines=0
+\begin{Verbatim}
+XXOutside.
+\end{Verbatim}
+\TIMO
+\TYPE{Outside: \firstdocshotline}
+
+\END
